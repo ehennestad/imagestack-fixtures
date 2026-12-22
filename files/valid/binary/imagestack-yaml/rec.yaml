@@ -1,0 +1,33 @@
+{
+  "DimensionArrangement": "YXT",
+  "Size": [
+    5,
+    7,
+    4
+  ],
+  "Class": "int16",
+  "SizeX": 7,
+  "SizeY": 5,
+  "SizeZ": 1,
+  "SizeC": 1,
+  "SizeT": 4,
+  "PhysicalSizeX": 0.5,
+  "PhysicalSizeY": 0.5,
+  "PhysicalSizeZ": 1,
+  "PhysicalSizeXUnit": "micrometer",
+  "PhysicalSizeYUnit": "micrometer",
+  "PhysicalSizeZUnit": "pixel",
+  "TimeIncrement": 0.1,
+  "TimeIncrementUnit": "second",
+  "StartTime": "",
+  "SpatialPosition": [
+    0,
+    0,
+    0
+  ],
+  "ChannelDescription": [],
+  "ChannelIndicator": [],
+  "ChannelColor": [],
+  "FrameTimes": [],
+  "FramePositions": []
+}

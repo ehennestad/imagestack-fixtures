@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# The manifest holds a checksum of every file, so git must not change line endings.
+files/** -text

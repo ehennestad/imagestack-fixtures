@@ -1,0 +1,273 @@
+# The hand-written list of cases and their expected values. This is the file to review.
+#
+# Nothing here is copied from what imagestack returned. README.md explains the
+# fields and the pixel rule. After an edit, run generate/build.py and check/check_files.py.
+
+# ---- Plain TIFF: every directory is one timepoint ------------------------------------
+
+- id: tiff/plain-uint8
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: uint8}
+  source: One grey image per TIFF directory; the file has no dimension names
+
+- id: tiff/plain-int8
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: int8}
+  source: TIFF tag SampleFormat 2 (signed), BitsPerSample 8
+
+- id: tiff/plain-uint16
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: uint16}
+  source: TIFF tag SampleFormat 1 (unsigned), BitsPerSample 16
+
+- id: tiff/plain-int16
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: int16}
+  source: TIFF tag SampleFormat 2 (signed), BitsPerSample 16
+
+- id: tiff/plain-uint32
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: uint32}
+  source: TIFF tag SampleFormat 1 (unsigned), BitsPerSample 32
+
+- id: tiff/plain-int32
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: int32}
+  source: TIFF tag SampleFormat 2 (signed), BitsPerSample 32
+
+- id: tiff/plain-single
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: single}
+  source: TIFF tag SampleFormat 3 (floating point), BitsPerSample 32
+
+- id: tiff/plain-double
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: double}
+  source: TIFF tag SampleFormat 3 (floating point), BitsPerSample 64
+
+- id: tiff/big-endian
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: uint16}
+  source: TIFF header "MM", so the most significant byte comes first
+
+- id: tiff/bigtiff
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: uint16}
+  source: BigTIFF header (version 43, 64-bit offsets)
+
+- id: tiff/lzw
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: uint16}
+  source: TIFF tag Compression 5
+
+- id: tiff/deflate
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: uint16}
+  source: TIFF tag Compression 8
+
+- id: tiff/packbits
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: uint16}
+  source: TIFF tag Compression 32773
+
+- id: tiff/tiled
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [40, 50, 3], class: uint16}
+  source: Tiles of 16 x 16 pixels, so the last row and column of tiles are padded
+
+- id: tiff/rgb
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXCT, size: [5, 7, 3, 4], class: uint8}
+  source: Three samples per pixel are three channels; directories are timepoints
+
+# ---- ImageJ TIFF: the ImageDescription tag names the dimensions ----------------------
+
+- id: tiff/imagej-hyperstack
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXCZT, size: [5, 7, 2, 3, 4], class: uint16}
+  metadata: {pixel_size_um: [0.5, 0.5, 2], frame_interval_s: 0.1}
+  source: ImageJ hyperstack order (channel fastest, then slice, then frame)
+
+- id: tiff/imagej-time-series
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: uint16}
+  metadata: {pixel_size_um: [0.5, 0.5], frame_interval_s: 0.1}
+  source: The ImageJ text says frames=4
+
+- id: tiff/imagej-movie-as-channels
+  open: stack.tif
+  writer: tifffile
+  expect: {order: YXC, size: [5, 7, 10], class: uint16}
+  source: >-
+    The ImageJ text says channels=10. tifffile.imwrite(name, movie, imagej=True) writes
+    this for a movie when no axis names are given. The expectation follows the file;
+    it is open decision D6 of the design
+
+# ---- TIFF in several files -----------------------------------------------------------
+
+- id: tiff/multipart-numeric-order
+  open: stack_1.tif
+  parts: [stack_1.tif, stack_2.tif, stack_3.tif, stack_4.tif, stack_5.tif, stack_6.tif,
+          stack_7.tif, stack_8.tif, stack_9.tif, stack_10.tif, stack_11.tif, stack_12.tif]
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 12], class: uint16}
+  source: Parts are ordered by number; alphabetic order would put 10, 11 and 12 before 2
+
+- id: tiff/multipart-missing-part
+  open: stack_1.tif
+  parts: [stack_1.tif, stack_2.tif, stack_4.tif]
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 6], class: uint16, warning: true}
+  source: stack_3.tif does not exist. The other parts open, and a warning reports the gap
+
+- id: tiff/multipart-unrelated-neighbour
+  open: recording.tif
+  parts: [recording.tif]
+  writer: tifffile
+  expect: {order: YXT, size: [5, 7, 4], class: uint16}
+  source: reference.tif in the same folder is another image and is not part of the recording
+
+- id: tiff/multipart-channel-files
+  open: rec_ch1_part_001.tif
+  parts: [rec_ch1_part_001.tif, rec_ch1_part_002.tif, rec_ch2_part_001.tif, rec_ch2_part_002.tif]
+  writer: tifffile
+  expect: {order: YXCT, size: [5, 7, 2, 4], class: uint16}
+  source: File names ch<channel>_part_<part>; two timepoints in each file
+
+# ---- HDF5: h5py shapes list the slowest dimension first; MATLAB lists it last --------
+
+- id: hdf5/labels
+  open: stack.h5
+  writer: h5py
+  expect: {order: YXCZT, size: [5, 7, 2, 3, 4], class: uint16}
+  hints: {dataset: /data}
+  source: h5py shape (T, Z, C, Y, X) with DIMENSION_LABELS t, z, c, y, x
+
+- id: hdf5/no-labels
+  open: stack.h5
+  writer: h5py
+  expect: {order: YXT, size: [5, 7, 4], class: uint16}
+  hints: {dataset: /data, data_order: XYT}
+  source: h5py shape (T, Y, X)
+
+- id: hdf5/no-labels-time-fastest
+  open: stack.h5
+  writer: h5py
+  expect: {order: YXT, size: [5, 7, 4], class: uint16}
+  hints: {dataset: /data, data_order: TXY}
+  source: h5py shape (Y, X, T), as numpy users often save a movie
+
+- id: hdf5/chunked-gzip
+  open: stack.h5
+  writer: h5py
+  expect: {order: YXCZT, size: [5, 7, 2, 3, 4], class: int16}
+  hints: {dataset: /data}
+  source: As hdf5/labels, with one chunk per image, byte shuffle and gzip
+
+- id: hdf5/big-endian
+  open: stack.h5
+  writer: h5py
+  expect: {order: YXT, size: [5, 7, 4], class: single}
+  hints: {dataset: /data}
+  source: Datatype H5T_IEEE_F32BE
+
+- id: hdf5/dataset-in-group
+  open: stack.h5
+  writer: h5py
+  expect: {order: YXT, size: [5, 7, 4], class: uint16}
+  hints: {dataset: /session/movie}
+  source: The other dataset, /reference, comes first in the file and has other values
+
+# ---- Binary: little-endian pixels, first dimension fastest, and a header file ---------
+
+- id: binary/imagestack-json
+  open: rec.raw
+  writer: numpy
+  expect: {order: YXCZT, size: [5, 7, 2, 3, 4], class: uint16}
+  metadata: {pixel_size_um: [0.5, 0.5, 2], frame_interval_s: 0.1}
+  source: rec.raw.json with the fields of imagestack.metadata.StackMetadata
+
+- id: binary/imagestack-yaml
+  open: rec.raw
+  writer: numpy
+  expect: {order: YXT, size: [5, 7, 4], class: int16}
+  metadata: {pixel_size_um: [0.5, 0.5], frame_interval_s: 0.1}
+  source: rec.yaml that holds JSON text, as older imagestack versions wrote it
+
+- id: binary/nansen-yaml
+  open: rec.raw
+  writer: numpy
+  expect: {order: YXT, size: [5, 7, 4], class: uint8}
+  metadata: {pixel_size_um: [0.5, 0.5], frame_interval_s: 0.1}
+  source: rec.yaml that holds YAML text, as NANSEN writes it
+
+- id: binary/nansen-ini
+  open: rec.raw
+  writer: numpy
+  expect: {order: YXT, size: [5, 7, 4], class: single}
+  hints: {data_order: YXT}
+  source: rec.ini has the size and the class, but no dimension names
+
+# ---- Invalid files: each has one fault and must give a controlled error --------------
+
+- id: invalid/tiff-truncated
+  open: stack.tif
+  base: tiff/plain-uint16
+  change: Cut in the middle of the pixels of the last image
+  expect: error
+
+- id: invalid/tiff-directory-past-end
+  open: stack.tif
+  base: tiff/plain-uint16
+  change: The offset to the third directory points past the end of the file
+  expect: error
+
+- id: invalid/imagej-too-few-images
+  open: stack.tif
+  base: tiff/imagej-time-series
+  change: The ImageJ text says images=9 and frames=9; the file has 4 images
+  expect: error
+
+- id: invalid/multipart-different-size
+  open: stack_1.tif
+  parts: [stack_1.tif, stack_2.tif, stack_3.tif]
+  base: tiff/multipart-numeric-order
+  change: Images of stack_2.tif are 5 x 6 pixels; the others are 5 x 7
+  expect: error
+
+- id: invalid/hdf5-text-dataset
+  open: stack.h5
+  base: hdf5/no-labels
+  change: /data holds text of 8 characters per element instead of numbers
+  hints: {dataset: /data, data_order: XYT}
+  expect: error
+
+- id: invalid/hdf5-compound-dataset
+  open: stack.h5
+  base: hdf5/no-labels
+  change: /data holds a record with the fields a and b per element instead of a number
+  hints: {dataset: /data, data_order: XYT}
+  expect: error
+
+- id: invalid/binary-too-short
+  open: rec.raw
+  base: binary/imagestack-json
+  change: rec.raw ends after 100 of the 840 pixels that rec.raw.json declares
+  expect: error

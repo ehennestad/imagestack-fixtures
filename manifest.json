@@ -1,0 +1,1078 @@
+{
+  "format": 1,
+  "cases": [
+    {
+      "id": "tiff/plain-uint8",
+      "folder": "files/valid/tiff/plain-uint8",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "uint8"
+      },
+      "source": "One grey image per TIFF directory; the file has no dimension names",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 835,
+          "sha256": "f3ce987d06312df3b66464df1056b15e80a09b8bd6c9df69b83e9398a91f82d4"
+        }
+      ]
+    },
+    {
+      "id": "tiff/plain-int8",
+      "folder": "files/valid/tiff/plain-int8",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "int8"
+      },
+      "source": "TIFF tag SampleFormat 2 (signed), BitsPerSample 8",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 899,
+          "sha256": "870b8d3da2faaca7ff99726cd610e80d328aea14c70c9eade4a6370a738a74bf"
+        }
+      ]
+    },
+    {
+      "id": "tiff/plain-uint16",
+      "folder": "files/valid/tiff/plain-uint16",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "uint16"
+      },
+      "source": "TIFF tag SampleFormat 1 (unsigned), BitsPerSample 16",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 966,
+          "sha256": "d75c5d40a39e4d32f1ebcfd5148def828a0b8169dc3a2a2d1626fe6c8308d36f"
+        }
+      ]
+    },
+    {
+      "id": "tiff/plain-int16",
+      "folder": "files/valid/tiff/plain-int16",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "int16"
+      },
+      "source": "TIFF tag SampleFormat 2 (signed), BitsPerSample 16",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 1030,
+          "sha256": "4835504ea2739f340eeb252b876a5aafbba5343ea9c6a67eca200f507664d5b3"
+        }
+      ]
+    },
+    {
+      "id": "tiff/plain-uint32",
+      "folder": "files/valid/tiff/plain-uint32",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "uint32"
+      },
+      "source": "TIFF tag SampleFormat 1 (unsigned), BitsPerSample 32",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 1276,
+          "sha256": "9a16648d0aa959dcd47b06c518352ff540c422fa7b8c931dd8746eac8f05ec57"
+        }
+      ]
+    },
+    {
+      "id": "tiff/plain-int32",
+      "folder": "files/valid/tiff/plain-int32",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "int32"
+      },
+      "source": "TIFF tag SampleFormat 2 (signed), BitsPerSample 32",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 1292,
+          "sha256": "15d506b32b4b82ddad41cce02a6cff7f70d0d0bfce3f37051fa2a5f71f27179a"
+        }
+      ]
+    },
+    {
+      "id": "tiff/plain-single",
+      "folder": "files/valid/tiff/plain-single",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "single"
+      },
+      "source": "TIFF tag SampleFormat 3 (floating point), BitsPerSample 32",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 1292,
+          "sha256": "6c309753c73ce400d01fe8f9e5d7f405ef1d17cac2b96838b8936ec5f2548c9a"
+        }
+      ]
+    },
+    {
+      "id": "tiff/plain-double",
+      "folder": "files/valid/tiff/plain-double",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "double"
+      },
+      "source": "TIFF tag SampleFormat 3 (floating point), BitsPerSample 64",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 1864,
+          "sha256": "c97e8cb9ec388144585822c73acad1ad1d63a494029188691c206fa905f0180f"
+        }
+      ]
+    },
+    {
+      "id": "tiff/big-endian",
+      "folder": "files/valid/tiff/big-endian",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "uint16"
+      },
+      "source": "TIFF header \"MM\", so the most significant byte comes first",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 966,
+          "sha256": "17302d2798b4f19f106ad69737f98548890a9c7fefe4c8eb737af3b77c1f2ea8"
+        }
+      ]
+    },
+    {
+      "id": "tiff/bigtiff",
+      "folder": "files/valid/tiff/bigtiff",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "uint16"
+      },
+      "source": "BigTIFF header (version 43, 64-bit offsets)",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 1350,
+          "sha256": "3e8bff2db15faf5e61a8a739e244e2a56ccc2a083580f911507f960195ea75de"
+        }
+      ]
+    },
+    {
+      "id": "tiff/lzw",
+      "folder": "files/valid/tiff/lzw",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "uint16"
+      },
+      "source": "TIFF tag Compression 5",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 1026,
+          "sha256": "467bf8837c870d3e3196f6ea54cd94caba362e4eb2ae42d1536654f09aa89968"
+        }
+      ]
+    },
+    {
+      "id": "tiff/deflate",
+      "folder": "files/valid/tiff/deflate",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "uint16"
+      },
+      "source": "TIFF tag Compression 8",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 903,
+          "sha256": "5fe8f291ac2564ba00d13fc4bea5b5836589f1926daa6f0bb5ca521e018c7bf1"
+        }
+      ]
+    },
+    {
+      "id": "tiff/packbits",
+      "folder": "files/valid/tiff/packbits",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "uint16"
+      },
+      "source": "TIFF tag Compression 32773",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 1019,
+          "sha256": "2e5e38b1d58a5314b6b718de009b5ee6d43610dfc91d7832700325f1ed35d5e8"
+        }
+      ]
+    },
+    {
+      "id": "tiff/tiled",
+      "folder": "files/valid/tiff/tiled",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          40,
+          50,
+          3
+        ],
+        "class": "uint16"
+      },
+      "source": "Tiles of 16 x 16 pixels, so the last row and column of tiles are padded",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 19216,
+          "sha256": "d145437638e9fc6f884470da44038124bae84a7c97954c1e830269e42b3ada7e"
+        }
+      ]
+    },
+    {
+      "id": "tiff/rgb",
+      "folder": "files/valid/tiff/rgb",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXCT",
+        "size": [
+          5,
+          7,
+          3,
+          4
+        ],
+        "class": "uint8"
+      },
+      "source": "Three samples per pixel are three channels; directories are timepoints",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 1209,
+          "sha256": "e78eecd3d239b2e24ed6ff24c767776d5fec997bc6b2fccd9c3b4216ef7c76cc"
+        }
+      ]
+    },
+    {
+      "id": "tiff/imagej-hyperstack",
+      "folder": "files/valid/tiff/imagej-hyperstack",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXCZT",
+        "size": [
+          5,
+          7,
+          2,
+          3,
+          4
+        ],
+        "class": "uint16"
+      },
+      "metadata": {
+        "pixel_size_um": [
+          0.5,
+          0.5,
+          2
+        ],
+        "frame_interval_s": 0.1
+      },
+      "source": "ImageJ hyperstack order (channel fastest, then slice, then frame)",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 5914,
+          "sha256": "4ceeac8d64bd0efdf71d541b390a748a031a11d1665cb0aa3fdbd14e0d87fe0a"
+        }
+      ]
+    },
+    {
+      "id": "tiff/imagej-time-series",
+      "folder": "files/valid/tiff/imagej-time-series",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "uint16"
+      },
+      "metadata": {
+        "pixel_size_um": [
+          0.5,
+          0.5
+        ],
+        "frame_interval_s": 0.1
+      },
+      "source": "The ImageJ text says frames=4",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 1162,
+          "sha256": "25b0f44815c46219aee9e6397030fb86dfefcdd95ac1134ad7a9ace50c43b66a"
+        }
+      ]
+    },
+    {
+      "id": "tiff/imagej-movie-as-channels",
+      "folder": "files/valid/tiff/imagej-movie-as-channels",
+      "open": "stack.tif",
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXC",
+        "size": [
+          5,
+          7,
+          10
+        ],
+        "class": "uint16"
+      },
+      "source": "The ImageJ text says channels=10. tifffile.imwrite(name, movie, imagej=True) writes this for a movie when no axis names are given. The expectation follows the file; it is open decision D6 of the design",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 2546,
+          "sha256": "785cffa7194f7dea0c9815908431f50cef316865cd4a9a95ff1b096f59ff6e08"
+        }
+      ]
+    },
+    {
+      "id": "tiff/multipart-numeric-order",
+      "folder": "files/valid/tiff/multipart-numeric-order",
+      "open": "stack_1.tif",
+      "parts": [
+        "stack_1.tif",
+        "stack_2.tif",
+        "stack_3.tif",
+        "stack_4.tif",
+        "stack_5.tif",
+        "stack_6.tif",
+        "stack_7.tif",
+        "stack_8.tif",
+        "stack_9.tif",
+        "stack_10.tif",
+        "stack_11.tif",
+        "stack_12.tif"
+      ],
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          12
+        ],
+        "class": "uint16"
+      },
+      "source": "Parts are ordered by number; alphabetic order would put 10, 11 and 12 before 2",
+      "files": [
+        {
+          "name": "stack_1.tif",
+          "bytes": 246,
+          "sha256": "41ec9a088b7566256fb17ef7a007f33084da0c1eb74c25a4dad0647006143818"
+        },
+        {
+          "name": "stack_10.tif",
+          "bytes": 246,
+          "sha256": "f70d0aae2bf52dda14c314bf38db97f94864c948448ffa4c4c1ad621dda371d6"
+        },
+        {
+          "name": "stack_11.tif",
+          "bytes": 246,
+          "sha256": "d9073806d0e56ded088cd33d8426cb59596537d77e023a4e3293c7d7a9725476"
+        },
+        {
+          "name": "stack_12.tif",
+          "bytes": 246,
+          "sha256": "e1fdd71bcc0e3593d17a21faf38b2badc4910e2058508528d257d76e00368c3e"
+        },
+        {
+          "name": "stack_2.tif",
+          "bytes": 246,
+          "sha256": "112cb969f96ff493ad86603e402a8a4d2c8cb66b4c7025f5f476a63f3ee39606"
+        },
+        {
+          "name": "stack_3.tif",
+          "bytes": 246,
+          "sha256": "5ee7e1e929c6228d335c35dc2ca160a54976278fc40ed64190e68ace184d8e7a"
+        },
+        {
+          "name": "stack_4.tif",
+          "bytes": 246,
+          "sha256": "c38ef7402493f6fb9acf6484793e5a5aa6d5ed6b1e5b324d4cc2c0cb6bbdb3c3"
+        },
+        {
+          "name": "stack_5.tif",
+          "bytes": 246,
+          "sha256": "7336c6d09134f7c1bc1b7a3a8e6f80efead175093f3aea5a17b40ea6b70c2be1"
+        },
+        {
+          "name": "stack_6.tif",
+          "bytes": 246,
+          "sha256": "8116740f628855dce0e710de03f7d22103651cafe6d6c4a0c6e6eaecfb9bebed"
+        },
+        {
+          "name": "stack_7.tif",
+          "bytes": 246,
+          "sha256": "b61ef02a1a31e79aabb7ce6f42e8584aae20db9ab7c76e5ff5312aa0c1a544b7"
+        },
+        {
+          "name": "stack_8.tif",
+          "bytes": 246,
+          "sha256": "92c559fb72e94a83ad79198078512d039e6a357466d10f95a03a6f16e182dec9"
+        },
+        {
+          "name": "stack_9.tif",
+          "bytes": 246,
+          "sha256": "01b529883531f08382dc92e9e1639473b8ebae6b18211955ed75ace8477fdf9d"
+        }
+      ]
+    },
+    {
+      "id": "tiff/multipart-missing-part",
+      "folder": "files/valid/tiff/multipart-missing-part",
+      "open": "stack_1.tif",
+      "parts": [
+        "stack_1.tif",
+        "stack_2.tif",
+        "stack_4.tif"
+      ],
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          6
+        ],
+        "class": "uint16",
+        "warning": true
+      },
+      "source": "stack_3.tif does not exist. The other parts open, and a warning reports the gap",
+      "files": [
+        {
+          "name": "stack_1.tif",
+          "bytes": 486,
+          "sha256": "894f6f9656247445d6ad6cdd93a9c20b7d15c5ee84e797e5e3e167b63cbe45e4"
+        },
+        {
+          "name": "stack_2.tif",
+          "bytes": 486,
+          "sha256": "0e31fc24d6659a54cc11f1a6a9dbdd382f30e76e656161d4302416d172d5927f"
+        },
+        {
+          "name": "stack_4.tif",
+          "bytes": 486,
+          "sha256": "207dd76d85ecc503ec2bb6fae4ab7d76cbfacd09db70a2e3681f7f6407808b16"
+        }
+      ]
+    },
+    {
+      "id": "tiff/multipart-unrelated-neighbour",
+      "folder": "files/valid/tiff/multipart-unrelated-neighbour",
+      "open": "recording.tif",
+      "parts": [
+        "recording.tif"
+      ],
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "uint16"
+      },
+      "source": "reference.tif in the same folder is another image and is not part of the recording",
+      "files": [
+        {
+          "name": "recording.tif",
+          "bytes": 966,
+          "sha256": "d75c5d40a39e4d32f1ebcfd5148def828a0b8169dc3a2a2d1626fe6c8308d36f"
+        },
+        {
+          "name": "reference.tif",
+          "bytes": 246,
+          "sha256": "312276440cec2e35d36fcb83befffae5b35e6ba4e091ce9861b557e0e39dfa70"
+        }
+      ]
+    },
+    {
+      "id": "tiff/multipart-channel-files",
+      "folder": "files/valid/tiff/multipart-channel-files",
+      "open": "rec_ch1_part_001.tif",
+      "parts": [
+        "rec_ch1_part_001.tif",
+        "rec_ch1_part_002.tif",
+        "rec_ch2_part_001.tif",
+        "rec_ch2_part_002.tif"
+      ],
+      "writer": "tifffile",
+      "expect": {
+        "order": "YXCT",
+        "size": [
+          5,
+          7,
+          2,
+          4
+        ],
+        "class": "uint16"
+      },
+      "source": "File names ch<channel>_part_<part>; two timepoints in each file",
+      "files": [
+        {
+          "name": "rec_ch1_part_001.tif",
+          "bytes": 486,
+          "sha256": "4fd3f98af76649a68775b8aa42c366bb2635f5d46dfc7704c69abe11822fbe67"
+        },
+        {
+          "name": "rec_ch1_part_002.tif",
+          "bytes": 486,
+          "sha256": "a3406b67804159a1618643c11c89b0254e693c283908a262ec9e856b75aa3319"
+        },
+        {
+          "name": "rec_ch2_part_001.tif",
+          "bytes": 486,
+          "sha256": "97c25ec40e2a7db6c54f5b0189d340d4e4ca2a944f67766373f282dd4bb1548a"
+        },
+        {
+          "name": "rec_ch2_part_002.tif",
+          "bytes": 486,
+          "sha256": "3f524e30e2c3798139e054dedf60f0c0f16693b5d2e98c21d5fc3a2700d1f036"
+        }
+      ]
+    },
+    {
+      "id": "hdf5/labels",
+      "folder": "files/valid/hdf5/labels",
+      "open": "stack.h5",
+      "writer": "h5py",
+      "expect": {
+        "order": "YXCZT",
+        "size": [
+          5,
+          7,
+          2,
+          3,
+          4
+        ],
+        "class": "uint16"
+      },
+      "hints": {
+        "dataset": "/data"
+      },
+      "source": "h5py shape (T, Z, C, Y, X) with DIMENSION_LABELS t, z, c, y, x",
+      "files": [
+        {
+          "name": "stack.h5",
+          "bytes": 7824,
+          "sha256": "8ddc9c52304689fc5b96411dc04b106c99d1398ab8213a94f1de881f6bddfac4"
+        }
+      ]
+    },
+    {
+      "id": "hdf5/no-labels",
+      "folder": "files/valid/hdf5/no-labels",
+      "open": "stack.h5",
+      "writer": "h5py",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "uint16"
+      },
+      "hints": {
+        "dataset": "/data",
+        "data_order": "XYT"
+      },
+      "source": "h5py shape (T, Y, X)",
+      "files": [
+        {
+          "name": "stack.h5",
+          "bytes": 2328,
+          "sha256": "d0b04b6b704805d5362f57b522ca6cfe0ded2fffd867096d78be2ef247efb454"
+        }
+      ]
+    },
+    {
+      "id": "hdf5/no-labels-time-fastest",
+      "folder": "files/valid/hdf5/no-labels-time-fastest",
+      "open": "stack.h5",
+      "writer": "h5py",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "uint16"
+      },
+      "hints": {
+        "dataset": "/data",
+        "data_order": "TXY"
+      },
+      "source": "h5py shape (Y, X, T), as numpy users often save a movie",
+      "files": [
+        {
+          "name": "stack.h5",
+          "bytes": 2328,
+          "sha256": "0e6172f1ac4281dce778fd96f29452609e028d938d8b098b640017ca3c3b65da"
+        }
+      ]
+    },
+    {
+      "id": "hdf5/chunked-gzip",
+      "folder": "files/valid/hdf5/chunked-gzip",
+      "open": "stack.h5",
+      "writer": "h5py",
+      "expect": {
+        "order": "YXCZT",
+        "size": [
+          5,
+          7,
+          2,
+          3,
+          4
+        ],
+        "class": "int16"
+      },
+      "hints": {
+        "dataset": "/data"
+      },
+      "source": "As hdf5/labels, with one chunk per image, byte shuffle and gzip",
+      "files": [
+        {
+          "name": "stack.h5",
+          "bytes": 11011,
+          "sha256": "97094498e9e1ed69d3c427eecf6b721ec39f2abb6192b48e0fdd28c7f85ac541"
+        }
+      ]
+    },
+    {
+      "id": "hdf5/big-endian",
+      "folder": "files/valid/hdf5/big-endian",
+      "open": "stack.h5",
+      "writer": "h5py",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "single"
+      },
+      "hints": {
+        "dataset": "/data"
+      },
+      "source": "Datatype H5T_IEEE_F32BE",
+      "files": [
+        {
+          "name": "stack.h5",
+          "bytes": 6704,
+          "sha256": "17e37324b11f68cbe791c9a1817a9bf7d7d0931da2750ea633fffc4d421ddfea"
+        }
+      ]
+    },
+    {
+      "id": "hdf5/dataset-in-group",
+      "folder": "files/valid/hdf5/dataset-in-group",
+      "open": "stack.h5",
+      "writer": "h5py",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "uint16"
+      },
+      "hints": {
+        "dataset": "/session/movie"
+      },
+      "source": "The other dataset, /reference, comes first in the file and has other values",
+      "files": [
+        {
+          "name": "stack.h5",
+          "bytes": 10240,
+          "sha256": "ce109cd917e83e00b44571a5c52948f42a2452edffa4bb30c7fce2bd36fb30ff"
+        }
+      ]
+    },
+    {
+      "id": "binary/imagestack-json",
+      "folder": "files/valid/binary/imagestack-json",
+      "open": "rec.raw",
+      "writer": "numpy",
+      "expect": {
+        "order": "YXCZT",
+        "size": [
+          5,
+          7,
+          2,
+          3,
+          4
+        ],
+        "class": "uint16"
+      },
+      "metadata": {
+        "pixel_size_um": [
+          0.5,
+          0.5,
+          2
+        ],
+        "frame_interval_s": 0.1
+      },
+      "source": "rec.raw.json with the fields of imagestack.metadata.StackMetadata",
+      "files": [
+        {
+          "name": "rec.raw",
+          "bytes": 1680,
+          "sha256": "ea645fe97d26a8b30b32f1b9de604f5dd7ebe20fcb175b1724734db4be546676"
+        },
+        {
+          "name": "rec.raw.json",
+          "bytes": 605,
+          "sha256": "23247e218e5ea3e82b25d17b1b2f1184621e01efefb143b4f61f82c015abccb0"
+        }
+      ]
+    },
+    {
+      "id": "binary/imagestack-yaml",
+      "folder": "files/valid/binary/imagestack-yaml",
+      "open": "rec.raw",
+      "writer": "numpy",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "int16"
+      },
+      "metadata": {
+        "pixel_size_um": [
+          0.5,
+          0.5
+        ],
+        "frame_interval_s": 0.1
+      },
+      "source": "rec.yaml that holds JSON text, as older imagestack versions wrote it",
+      "files": [
+        {
+          "name": "rec.raw",
+          "bytes": 280,
+          "sha256": "e7abe5747432597c6739cc171bc63a39814d3edc1a2243d2fa0c0eb826edc9eb"
+        },
+        {
+          "name": "rec.yaml",
+          "bytes": 582,
+          "sha256": "af12780ba9d78e6edaa7589746c2e4118630f246d386437e51af499a8bf15987"
+        }
+      ]
+    },
+    {
+      "id": "binary/nansen-yaml",
+      "folder": "files/valid/binary/nansen-yaml",
+      "open": "rec.raw",
+      "writer": "numpy",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "uint8"
+      },
+      "metadata": {
+        "pixel_size_um": [
+          0.5,
+          0.5
+        ],
+        "frame_interval_s": 0.1
+      },
+      "source": "rec.yaml that holds YAML text, as NANSEN writes it",
+      "files": [
+        {
+          "name": "rec.raw",
+          "bytes": 140,
+          "sha256": "275ccf29424b460d51978757f327365975b0d95383924a4e61f8070d8f6b17e0"
+        },
+        {
+          "name": "rec.yaml",
+          "bytes": 350,
+          "sha256": "f8c64768973b62f53fb84f2ed04fa23371cb774a0a8c044bf782fc4821156dfe"
+        }
+      ]
+    },
+    {
+      "id": "binary/nansen-ini",
+      "folder": "files/valid/binary/nansen-ini",
+      "open": "rec.raw",
+      "writer": "numpy",
+      "expect": {
+        "order": "YXT",
+        "size": [
+          5,
+          7,
+          4
+        ],
+        "class": "single"
+      },
+      "hints": {
+        "data_order": "YXT"
+      },
+      "source": "rec.ini has the size and the class, but no dimension names",
+      "files": [
+        {
+          "name": "rec.ini",
+          "bytes": 32,
+          "sha256": "9dd2a52c4778bc5781e1465369ac504721f28a2290f5be7352e89fa0d7a5183b"
+        },
+        {
+          "name": "rec.raw",
+          "bytes": 560,
+          "sha256": "3a161b5c035bc3d2283338bc6f77616b641c9a31ace8110364621b3d835b98dc"
+        }
+      ]
+    },
+    {
+      "id": "invalid/tiff-truncated",
+      "folder": "files/invalid/tiff-truncated",
+      "open": "stack.tif",
+      "base": "tiff/plain-uint16",
+      "change": "Cut in the middle of the pixels of the last image",
+      "expect": "error",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 931,
+          "sha256": "365ac9dbfb201bf0d13b1d36bd26db362728365752ea150832356b244dfbe529"
+        }
+      ]
+    },
+    {
+      "id": "invalid/tiff-directory-past-end",
+      "folder": "files/invalid/tiff-directory-past-end",
+      "open": "stack.tif",
+      "base": "tiff/plain-uint16",
+      "change": "The offset to the third directory points past the end of the file",
+      "expect": "error",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 966,
+          "sha256": "e57b2ea863b55c080c3fbc2c350b660eb46d632a32ceb412f88709f2a11d44cf"
+        }
+      ]
+    },
+    {
+      "id": "invalid/imagej-too-few-images",
+      "folder": "files/invalid/imagej-too-few-images",
+      "open": "stack.tif",
+      "base": "tiff/imagej-time-series",
+      "change": "The ImageJ text says images=9 and frames=9; the file has 4 images",
+      "expect": "error",
+      "files": [
+        {
+          "name": "stack.tif",
+          "bytes": 1162,
+          "sha256": "82c3f8f32a9560d2b7a6289c8fb383b79212291da8583e22ca6c54b7b334bfeb"
+        }
+      ]
+    },
+    {
+      "id": "invalid/multipart-different-size",
+      "folder": "files/invalid/multipart-different-size",
+      "open": "stack_1.tif",
+      "parts": [
+        "stack_1.tif",
+        "stack_2.tif",
+        "stack_3.tif"
+      ],
+      "base": "tiff/multipart-numeric-order",
+      "change": "Images of stack_2.tif are 5 x 6 pixels; the others are 5 x 7",
+      "expect": "error",
+      "files": [
+        {
+          "name": "stack_1.tif",
+          "bytes": 246,
+          "sha256": "41ec9a088b7566256fb17ef7a007f33084da0c1eb74c25a4dad0647006143818"
+        },
+        {
+          "name": "stack_2.tif",
+          "bytes": 236,
+          "sha256": "5dc2c0654ff4389e5e14328ce7f423faa165a36fb05e24cdf8620e84530fba30"
+        },
+        {
+          "name": "stack_3.tif",
+          "bytes": 246,
+          "sha256": "41ec9a088b7566256fb17ef7a007f33084da0c1eb74c25a4dad0647006143818"
+        }
+      ]
+    },
+    {
+      "id": "invalid/hdf5-text-dataset",
+      "folder": "files/invalid/hdf5-text-dataset",
+      "open": "stack.h5",
+      "base": "hdf5/no-labels",
+      "change": "/data holds text of 8 characters per element instead of numbers",
+      "hints": {
+        "dataset": "/data",
+        "data_order": "XYT"
+      },
+      "expect": "error",
+      "files": [
+        {
+          "name": "stack.h5",
+          "bytes": 3168,
+          "sha256": "1a4e03b945466dd6ce569e30160fc303457ff94be5f280645564d0656b2f51e4"
+        }
+      ]
+    },
+    {
+      "id": "invalid/hdf5-compound-dataset",
+      "folder": "files/invalid/hdf5-compound-dataset",
+      "open": "stack.h5",
+      "base": "hdf5/no-labels",
+      "change": "/data holds a record with the fields a and b per element instead of a number",
+      "hints": {
+        "dataset": "/data",
+        "data_order": "XYT"
+      },
+      "expect": "error",
+      "files": [
+        {
+          "name": "stack.h5",
+          "bytes": 2888,
+          "sha256": "bdfb410963ba9067ef6ed7d42ecc323528ac609c26c23d1b488f1aaf93b6254c"
+        }
+      ]
+    },
+    {
+      "id": "invalid/binary-too-short",
+      "folder": "files/invalid/binary-too-short",
+      "open": "rec.raw",
+      "base": "binary/imagestack-json",
+      "change": "rec.raw ends after 100 of the 840 pixels that rec.raw.json declares",
+      "expect": "error",
+      "files": [
+        {
+          "name": "rec.raw",
+          "bytes": 200,
+          "sha256": "48f292d7f59963ea120d54c4672bef2afccc189db5046735f9280a2b99440e10"
+        },
+        {
+          "name": "rec.raw.json",
+          "bytes": 605,
+          "sha256": "23247e218e5ea3e82b25d17b1b2f1184621e01efefb143b4f61f82c015abccb0"
+        }
+      ]
+    }
+  ]
+}

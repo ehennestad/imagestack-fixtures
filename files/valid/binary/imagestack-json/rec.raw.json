@@ -1,0 +1,35 @@
+{
+  "DimensionArrangement": "YXCZT",
+  "Size": [
+    5,
+    7,
+    2,
+    3,
+    4
+  ],
+  "Class": "uint16",
+  "SizeX": 7,
+  "SizeY": 5,
+  "SizeZ": 3,
+  "SizeC": 2,
+  "SizeT": 4,
+  "PhysicalSizeX": 0.5,
+  "PhysicalSizeY": 0.5,
+  "PhysicalSizeZ": 2,
+  "PhysicalSizeXUnit": "micrometer",
+  "PhysicalSizeYUnit": "micrometer",
+  "PhysicalSizeZUnit": "micrometer",
+  "TimeIncrement": 0.1,
+  "TimeIncrementUnit": "second",
+  "StartTime": "",
+  "SpatialPosition": [
+    0,
+    0,
+    0
+  ],
+  "ChannelDescription": [],
+  "ChannelIndicator": [],
+  "ChannelColor": [],
+  "FrameTimes": [],
+  "FramePositions": []
+}

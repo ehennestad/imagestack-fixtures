@@ -1,0 +1,5 @@
+h5py==3.16.0
+imagecodecs==2026.11.11
+numpy==2.5.5
+PyYAML
+tifffile==2026.12.12

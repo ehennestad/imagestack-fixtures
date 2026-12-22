@@ -1,0 +1,18 @@
+DimensionArrangement: YXT
+Size: [5.0, 7.0, 4.0]
+Class: uint8
+SizeX: 7.0
+SizeY: 5.0
+SizeZ: 1.0
+SizeC: 1.0
+SizeT: 4.0
+PhysicalSizeX: 0.5
+PhysicalSizeY: 0.5
+PhysicalSizeZ: 1.0
+PhysicalSizeXUnit: micrometer
+PhysicalSizeYUnit: micrometer
+PhysicalSizeZUnit: pixel
+TimeIncrement: 0.1
+TimeIncrementUnit: second
+StartTime: []
+SpatialPosition: [0.0, 0.0, 0.0]
